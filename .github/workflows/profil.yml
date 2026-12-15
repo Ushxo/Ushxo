@@ -26,18 +26,13 @@ jobs:
         with:
           node-version: 24
 
-      # Streak, stats, hero et pied de page : sombre + clair, depuis l'API GitHub (la CLI gh lit GH_TOKEN).
-      - name: Générer les carrés
+      # Streak, stats (barres et langages), about, projects, hero, stack et pied : sombre + clair, depuis l'API GitHub (la CLI gh lit GH_TOKEN).
+      # Avec STATS_TOKEN (jeton personnel en lecture), les dépôts privés comptent dans repos et langages.
+      - name: Générer les SVG
         env:
           GH_TOKEN: ${{ secrets.STATS_TOKEN || secrets.GITHUB_TOKEN }}
           LANGUES_EXCLUES: HTML,CSS,PLpgSQL,Shell,PowerShell,Batchfile,GDShader
         run: node scripts/carres.mjs "${{ github.repository_owner }}" assets
-
-      # Terminal et cartes de projets : contenu fixe, régénéré seulement si le script change.
-      - name: Générer terminal et projets
-        run: |
-          THEME=sombre node scripts/statiques.mjs assets
-          THEME=clair node scripts/statiques.mjs assets
 
       - name: Commiter les SVG
         run: |

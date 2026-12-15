@@ -1,60 +1,13 @@
-// Génère les SVG fixes du profil (bannière, terminal, cartes de projets, séparateur, pied de page).
+// Génère les SVG fixes du profil (terminal, cartes de projets), en variante sombre ou claire (THEME=clair).
 // Usage : node scripts/statiques.mjs [dossier_sortie=assets]
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { c, mono, esc, frame } from './theme.mjs';
+import { c, mono, esc, frame, mode } from './theme.mjs';
+const suf = `-${mode}`;
 
 const out = process.argv[2] ?? 'assets';
 mkdirSync(out, { recursive: true });
 const W = 860;
-
-// ---------- Bannière : aurore boréale + nom en dégradé animé ----------
-function banniere() {
-  const H = 250;
-  const etoiles = Array.from({ length: 46 }, (_, i) => {
-    const x = (i * 197.3) % W, y = (i * 83.7) % H, r = (i % 3) * 0.35 + 0.5;
-    return `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${r}" fill="${c.text}" class="scintille" style="animation-delay:${((i * 0.37) % 4).toFixed(2)}s"/>`;
-  }).join('');
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Sami Madani">
-<title>Sami Madani</title>
-<defs>
-  <filter id="flou" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="38"/></filter>
-  <linearGradient id="nom" x1="0" x2="1" gradientUnits="objectBoundingBox" spreadMethod="reflect">
-    <stop offset="0" stop-color="${c.mauve}"/><stop offset=".35" stop-color="${c.pink}"/><stop offset=".7" stop-color="${c.blue}"/><stop offset="1" stop-color="${c.mauve}"/>
-    <animateTransform attributeName="gradientTransform" type="translate" values="0 0;1 0;0 0" dur="8s" repeatCount="indefinite"/>
-  </linearGradient>
-  <clipPath id="cadre"><rect width="${W}" height="${H}" rx="14"/></clipPath>
-</defs>
-<style>
-  text{font-family:${mono}}
-  .a1{animation:d1 14s ease-in-out infinite alternate}
-  .a2{animation:d2 18s ease-in-out infinite alternate}
-  .a3{animation:d3 16s ease-in-out infinite alternate}
-  @keyframes d1{from{transform:translate(-60px,10px)}to{transform:translate(120px,-20px)}}
-  @keyframes d2{from{transform:translate(80px,-10px)}to{transform:translate(-140px,25px)}}
-  @keyframes d3{from{transform:translate(0,20px) scale(1)}to{transform:translate(60px,-15px) scale(1.15)}}
-  .scintille{animation:sc 4s ease-in-out infinite;opacity:.2}
-  @keyframes sc{0%,100%{opacity:.15}50%{opacity:.8}}
-  .monte{animation:monte .9s cubic-bezier(.2,.8,.2,1) both}
-  @keyframes monte{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-</style>
-<g clip-path="url(#cadre)">
-  <rect width="${W}" height="${H}" fill="${c.bg}"/>
-  ${etoiles}
-  <g filter="url(#flou)" opacity=".55">
-    <ellipse class="a1" cx="250" cy="70" rx="230" ry="55" fill="${c.mauve}"/>
-    <ellipse class="a2" cx="590" cy="60" rx="220" ry="45" fill="${c.blue}"/>
-    <ellipse class="a3" cx="430" cy="240" rx="260" ry="40" fill="${c.pink}" opacity=".6"/>
-    <ellipse class="a2" cx="120" cy="230" rx="160" ry="35" fill="${c.teal}" opacity=".45"/>
-  </g>
-  <text x="${W / 2}" y="128" font-size="56" font-weight="800" fill="url(#nom)" text-anchor="middle" class="monte" letter-spacing="1">Sami Madani</text>
-  <text x="${W / 2}" y="170" font-size="15" fill="${c.text}" text-anchor="middle" class="monte" style="animation-delay:.35s">génie logiciel @ ÉTS  <tspan fill="${c.mauve}">·</tspan>  fondateur d'Auron Studio  <tspan fill="${c.mauve}">·</tspan>  Montréal</text>
-  <text x="26" y="34" font-size="12" fill="${c.overlay0}" class="monte" style="animation-delay:.6s"><tspan fill="${c.mauve}">❯</tspan> ushxo</text>
-</g>
-<rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="14" fill="none" stroke="${c.surface0}"/>
-</svg>
-`;
-}
 
 // ---------- Terminal façon Ghostty : commandes tapées une à une ----------
 function terminal() {
@@ -164,46 +117,16 @@ const iconeTennis = `<style>
 <ellipse class="ombre" cx="360" cy="132" rx="16" ry="3" fill="${c.surface1}"/>
 <g transform="translate(342 94)"><g class="rebond">${balle}</g></g>`;
 
-writeFileSync(join(out, 'banniere.svg'), banniere());
-writeFileSync(join(out, 'terminal.svg'), terminal());
-writeFileSync(join(out, 'projet-archipel.svg'), carteProjet({
+writeFileSync(join(out, `terminal${suf}.svg`), terminal());
+writeFileSync(join(out, `projet-archipel${suf}.svg`), carteProjet({
   id: 'archipel', titre: "L'Archipel", pied: '↗ versions',
   description: 'Carte maritime en pixel art pour piloter des agents Claude Code CLI',
   etiquettes: [['Tauri', c.yellow], ['Rust', c.red], ['TypeScript', c.blue]], icone: iconeArchipel,
 }));
-writeFileSync(join(out, 'projet-just-tennis.svg'), carteProjet({
+writeFileSync(join(out, `projet-just-tennis${suf}.svg`), carteProjet({
   id: 'tennis', titre: 'Just Tennis', pied: 'dépôt privé',
   description: 'Jeu de tennis 3D arcade en solo, sous Godot 4.7, pour Steam',
   etiquettes: [['Godot', c.blue], ['GDScript', c.green]], icone: iconeTennis,
 }));
 
-// ---------- Séparateur : trait en dégradé qui balaie ----------
-writeFileSync(join(out, 'separateur.svg'), `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="8" viewBox="0 0 ${W} 8">
-<defs><linearGradient id="g" x1="0" x2="1" spreadMethod="reflect">
-  <stop offset="0" stop-color="${c.bg}" stop-opacity="0"/><stop offset=".3" stop-color="${c.mauve}"/><stop offset=".5" stop-color="${c.pink}"/><stop offset=".7" stop-color="${c.blue}"/><stop offset="1" stop-color="${c.bg}" stop-opacity="0"/>
-  <animateTransform attributeName="gradientTransform" type="translate" values="-0.5 0;0.5 0;-0.5 0" dur="6s" repeatCount="indefinite"/>
-</linearGradient></defs>
-<rect y="3" width="${W}" height="2" rx="1" fill="url(#g)"/>
-</svg>
-`);
-
-// ---------- Pied de page : vagues ----------
-const vague = (amp, phase) => {
-  let d = `M-${W},40`;
-  for (let x = -W; x <= W * 2; x += 60) d += ` q15,${-amp} 30,0 t30,0`;
-  return d;
-};
-writeFileSync(join(out, 'pied.svg'), `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="90" viewBox="0 0 ${W} 90" role="img" aria-label="Merci de ta visite">
-<title>Merci de ta visite</title>
-<style>
-  text{font-family:${mono}}
-  .v1{animation:v 9s linear infinite}.v2{animation:v 13s linear infinite reverse}.v3{animation:v 17s linear infinite}
-  @keyframes v{from{transform:translateX(0)}to{transform:translateX(-60px)}}
-</style>
-<path class="v1" d="${vague(10)}" fill="none" stroke="${c.mauve}" stroke-width="1.6" opacity=".9"/>
-<path class="v2" d="${vague(7)}" transform="translate(0 10)" fill="none" stroke="${c.blue}" stroke-width="1.3" opacity=".6"/>
-<path class="v3" d="${vague(5)}" transform="translate(0 20)" fill="none" stroke="${c.pink}" stroke-width="1" opacity=".4"/>
-<text x="${W / 2}" y="84" font-size="12" fill="${c.overlay0}" text-anchor="middle">merci de ta visite <tspan fill="${c.mauve}">♥</tspan></text>
-</svg>
-`);
 console.log('ok');

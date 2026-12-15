@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
+    paths: ["scripts/**", ".github/workflows/profil.yml"]
 
 permissions:
   contents: write
@@ -17,38 +18,32 @@ concurrency:
 jobs:
   generer:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v5
 
-      - name: Serpent
-        uses: Platane/snk/svg-only@v3
+      - uses: actions/setup-node@v5
         with:
-          github_user_name: ${{ github.repository_owner }}
-          outputs: |
-            dist/serpent-sombre.svg?color_snake=#f5c2e7&color_dots=#11111b,#3b2f52,#6c4f99,#9a7ad0,#cba6f7
-            dist/serpent-clair.svg?color_snake=#ea76cb&color_dots=#e6e9ef,#d6c4f5,#b591ee,#9466e3,#8839ef
+          node-version: 24
 
-      - name: Graphe 3D
-        uses: yoshi389111/github-profile-3d-contrib@v0.9.3
+      # Streak, stats, hero et pied de page : sombre + clair, depuis l'API GitHub (la CLI gh lit GH_TOKEN).
+      - name: Générer les carrés
         env:
-          GITHUB_TOKEN: ${{ secrets.STATS_TOKEN || secrets.GITHUB_TOKEN }}
-          USERNAME: ${{ github.repository_owner }}
-          SETTING_JSON: config/3d.json
-
-      - name: Cartes de statistiques
-        env:
-          GITHUB_TOKEN: ${{ secrets.STATS_TOKEN || secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.STATS_TOKEN || secrets.GITHUB_TOKEN }}
           LANGUES_EXCLUES: HTML,CSS,PLpgSQL,Shell,PowerShell,Batchfile,GDShader
-        run: |
-          node scripts/cartes.mjs "${{ github.repository_owner }}" dist
-          cp profile-3d-contrib/*.svg dist/
+        run: node scripts/carres.mjs "${{ github.repository_owner }}" assets
 
-      - name: Publier sur la branche output
-        uses: crazy-max/ghaction-github-pages@v5
-        with:
-          target_branch: output
-          build_dir: dist
-          commit_message: "Mise à jour des animations du profil"
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # Terminal et cartes de projets : contenu fixe, régénéré seulement si le script change.
+      - name: Générer terminal et projets
+        run: |
+          THEME=sombre node scripts/statiques.mjs assets
+          THEME=clair node scripts/statiques.mjs assets
+
+      - name: Commiter les SVG
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/*.svg
+          if git diff --cached --quiet; then echo "Rien à mettre à jour"; exit 0; fi
+          git commit -m "Mise à jour quotidienne des carrés de contribution"
+          git push

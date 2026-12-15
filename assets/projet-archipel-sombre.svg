@@ -2,7 +2,7 @@
 <title>Projet L'Archipel</title>
 <defs>
   <linearGradient id="bord" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0" stop-color="#cba6f7"/><stop offset=".5" stop-color="#313244"/><stop offset="1" stop-color="#89b4fa"/>
+    <stop offset="0" stop-color="#cba6f7"/><stop offset=".5" stop-color="#30363d"/><stop offset="1" stop-color="#89b4fa"/>
   </linearGradient>
 </defs>
 <style>
@@ -12,8 +12,8 @@
   .respire{animation:respire 4s ease-in-out infinite}
   @keyframes respire{0%,100%{opacity:.35}50%{opacity:1}}
 </style>
-<rect x=".5" y=".5" width="419" height="179" rx="12" fill="#000000" stroke="#313244"/>
-<rect class="respire" x=".5" y=".5" width="419" height="179" rx="12" fill="none" stroke="url(#bord)" stroke-width="1.2"/>
+<rect x=".5" y=".5" width="419" height="179" rx="12" fill="#0d1117" stroke="#30363d"/>
+
 <style>
   .tangue{transform-box:fill-box;transform-origin:50% 100%;animation:tangue 2.6s ease-in-out infinite}
   @keyframes tangue{0%,100%{transform:rotate(-5deg) translateY(0)}50%{transform:rotate(5deg) translateY(-2px)}}
@@ -26,6 +26,6 @@
 <text x="24" y="44" font-size="19" font-weight="800" fill="#cdd6f4" class="fade">L'Archipel</text>
 <text x="24" y="72" font-size="12.5" fill="#a6adc8" class="fade" style="animation-delay:0.15s">Carte maritime en pixel art pour</text>
 <text x="24" y="91" font-size="12.5" fill="#a6adc8" class="fade" style="animation-delay:0.22999999999999998s">piloter des agents Claude Code CLI</text>
-<g class="fade" style="animation-delay:.5s"><rect x="24" y="134" width="54" height="22" rx="11" fill="#11111b" stroke="#f9e2af" stroke-opacity=".5"/><text x="51" y="149" font-size="11.5" fill="#f9e2af" text-anchor="middle">Tauri</text><rect x="86" y="134" width="46.8" height="22" rx="11" fill="#11111b" stroke="#f38ba8" stroke-opacity=".5"/><text x="109.4" y="149" font-size="11.5" fill="#f38ba8" text-anchor="middle">Rust</text><rect x="140.8" y="134" width="90" height="22" rx="11" fill="#11111b" stroke="#89b4fa" stroke-opacity=".5"/><text x="185.8" y="149" font-size="11.5" fill="#89b4fa" text-anchor="middle">TypeScript</text></g>
+<g class="fade" style="animation-delay:.5s"><rect x="24" y="134" width="54" height="22" rx="11" fill="#161b22" stroke="#f9e2af" stroke-opacity=".5"/><text x="51" y="149" font-size="11.5" fill="#f9e2af" text-anchor="middle">Tauri</text><rect x="86" y="134" width="46.8" height="22" rx="11" fill="#161b22" stroke="#f38ba8" stroke-opacity=".5"/><text x="109.4" y="149" font-size="11.5" fill="#f38ba8" text-anchor="middle">Rust</text><rect x="140.8" y="134" width="90" height="22" rx="11" fill="#161b22" stroke="#89b4fa" stroke-opacity=".5"/><text x="185.8" y="149" font-size="11.5" fill="#89b4fa" text-anchor="middle">TypeScript</text></g>
 <text x="396" y="44" font-size="11.5" fill="#6c7086" text-anchor="end">↗ versions</text>
 </svg>

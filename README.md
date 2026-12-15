@@ -28,7 +28,7 @@
 <p align="center">
   <a href="https://github.com/Ushxo">GitHub</a> ·
   <a href="https://auronstudio.ca/">auronstudio.ca</a> ·
-  <a href="https://www.instagram.com/sami_maadani/">Instagram</a> ·
+  <a href="https://www.instagram.com/auronstudio/">Instagram</a> ·
   <a href="https://www.linkedin.com/in/sami-madani-a56190347/">LinkedIn</a>
 </p>
 

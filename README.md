@@ -27,9 +27,9 @@
 
 <p align="center">
   <a href="https://github.com/Ushxo">GitHub</a> ·
-  <a href="https://auronstudio.ca/">auronstudio.ca</a>
-  <!-- TODO Sami: add your Instagram URL here, it is not in the previous README -->
-  <!-- TODO Sami: add your LinkedIn URL here, it is not in the previous README -->
+  <a href="https://auronstudio.ca/">auronstudio.ca</a> ·
+  <a href="https://www.instagram.com/sami_maadani/">Instagram</a> ·
+  <a href="https://www.linkedin.com/in/sami-madani-a56190347/">LinkedIn</a>
 </p>
 
 <img src="assets/pied-sombre.svg#gh-dark-mode-only" width="100%" alt="$ git push origin main: Writing objects 100%, done. Thanks for stopping by." />

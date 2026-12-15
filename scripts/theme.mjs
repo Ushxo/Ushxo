@@ -1,4 +1,4 @@
-// Palette Catppuccin Mocha sur fond #0d1117 (sombre) ou Latte sur blanc (THEME=clair).
+// Palette Catppuccin sur fond #0d1117 (sombre) ou blanc (THEME=clair), accent « mauve » remplacé par le rouge néon.
 export const sombre = {
   bg: '#0d1117',
   crust: '#161b22',
@@ -9,7 +9,7 @@ export const sombre = {
   overlay0: '#6c7086',
   subtext0: '#a6adc8',
   text: '#cdd6f4',
-  mauve: '#cba6f7',
+  mauve: '#ff2a3c',
   pink: '#f5c2e7',
   lavender: '#b4befe',
   blue: '#89b4fa',
@@ -23,7 +23,7 @@ export const sombre = {
 
 export const clair = {
   bg: '#ffffff', crust: '#f6f8fa', mantle: '#f6f8fa', base: '#ffffff', surface0: '#d0d7de', surface1: '#afb8c1',
-  overlay0: '#8b949e', subtext0: '#59636e', text: '#1f2328', mauve: '#8839ef', pink: '#ea76cb', lavender: '#7287fd',
+  overlay0: '#8b949e', subtext0: '#59636e', text: '#1f2328', mauve: '#b81d2a', pink: '#ea76cb', lavender: '#7287fd',
   blue: '#1e66f5', sapphire: '#209fb5', teal: '#179299', green: '#40a02b', yellow: '#df8e1d', peach: '#fe640b', red: '#d20f39',
 };
 

@@ -14,12 +14,12 @@ function terminal() {
   const fs = 14, cw = fs * 0.62; // largeur approximative d'un caractère à chasse fixe
   const blocs = [
     ['whoami', [[c.text, "Sami Madani, étudiant en génie logiciel à l'ÉTS (Montréal)"]]],
-    ['cat studio.txt', [[c.text, "Fondateur d'Auron Studio  "], [c.blue, 'auronstudio.ca']]],
+    ['cat studio.txt', [[c.text, "Fondateur d'Auron Studio  "], [c.mauve, 'auronstudio.ca']]],
     ['echo $STACK', [[c.peach, 'TypeScript'], [c.overlay0, ' · '], [c.red, 'Rust + Tauri'], [c.overlay0, ' · '], [c.yellow, 'Python'], [c.overlay0, ' · '], [c.sapphire, 'Luau'], [c.overlay0, ' · '], [c.green, 'GDScript']]],
-    ['ls ~/projets', [[c.blue, 'archipel/'], [c.text, '    '], [c.blue, 'just-tennis/']]],
+    ['ls ~/projets', [[c.mauve, 'archipel/'], [c.text, '    '], [c.mauve, 'just-tennis/']]],
   ];
   const H = 72 + blocs.length * 46 + 30;
-  let t = 0.6, y = 70, defs = '', corps = '';
+  let t = 0.6 + 1.2, y = 70, defs = '', corps = ''; // terminal : départ à 1,2 s
   blocs.forEach(([cmd, sortie], i) => {
     const largeur = 700;
     const dur = Math.max(0.35, cmd.length * 0.065);
@@ -72,7 +72,7 @@ ${lignes.map((l, i) => `<text x="24" y="${72 + i * 19}" font-size="12.5" fill="$
 <text x="${Wc - 24}" y="44" font-size="11.5" fill="${c.overlay0}" text-anchor="end">${esc(pied)}</text>`, { title: `Projet ${titre}` });
 }
 
-const P = { m: c.mauve, p: c.pink, b: c.blue, t: c.text, y: c.yellow, s: c.surface1, w: c.sapphire, g: c.green, o: c.peach };
+const P = { m: c.mauve, p: c.red, b: c.blue, t: c.text, y: c.yellow, s: c.surface1, w: c.sapphire, g: c.green, o: c.peach };
 
 // Petit bateau en pixel art qui tangue sur des vagues qui défilent.
 const bateau = pixels([

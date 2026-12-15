@@ -2,7 +2,7 @@
 <title>Terminal : présentation de Sami Madani</title>
 <defs>
   <linearGradient id="bord" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0" stop-color="#cba6f7"/><stop offset=".5" stop-color="#30363d"/><stop offset="1" stop-color="#89b4fa"/>
+    <stop offset="0" stop-color="#ff2a3c"/><stop offset=".5" stop-color="#30363d"/><stop offset="1" stop-color="#89b4fa"/>
   </linearGradient>
 </defs>
 <style>
@@ -22,15 +22,15 @@
 <line x1="1" x2="859" y1="35" y2="35" stroke="#30363d"/>
 <circle cx="22" cy="18" r="6" fill="#f38ba8"/><circle cx="42" cy="18" r="6" fill="#f9e2af"/><circle cx="62" cy="18" r="6" fill="#a6e3a1"/>
 <text x="430" y="22" font-size="12" fill="#a6adc8" text-anchor="middle">ushxo@montreal: ~</text>
-<text x="26" y="70" font-size="14" font-weight="700" fill="#cba6f7">❯</text>
+<text x="26" y="70" font-size="14" font-weight="700" fill="#ff2a3c">❯</text>
 <text x="46" y="70" font-size="14" fill="#cdd6f4">whoami</text>
-<rect x="44" y="54" width="720" height="22" fill="#0d1117" style="transform:translateX(700px);animation:tape0 0.39s steps(6) 0.60s both"/><text x="46" y="92" font-size="13.5" class="sortie" style="animation-delay:1.24s"><tspan fill="#cdd6f4">Sami Madani, étudiant en génie logiciel à l'ÉTS (Montréal)</tspan></text><text x="26" y="116" font-size="14" font-weight="700" fill="#cba6f7">❯</text>
+<rect x="44" y="54" width="720" height="22" fill="#0d1117" style="transform:translateX(700px);animation:tape0 0.39s steps(6) 1.80s both"/><text x="46" y="92" font-size="13.5" class="sortie" style="animation-delay:2.44s"><tspan fill="#cdd6f4">Sami Madani, étudiant en génie logiciel à l'ÉTS (Montréal)</tspan></text><text x="26" y="116" font-size="14" font-weight="700" fill="#ff2a3c">❯</text>
 <text x="46" y="116" font-size="14" fill="#cdd6f4">cat studio.txt</text>
-<rect x="44" y="100" width="720" height="22" fill="#0d1117" style="transform:translateX(700px);animation:tape1 0.91s steps(14) 1.69s both"/><text x="46" y="138" font-size="13.5" class="sortie" style="animation-delay:2.85s"><tspan fill="#cdd6f4">Fondateur d'Auron Studio  </tspan><tspan fill="#89b4fa">auronstudio.ca</tspan></text><text x="26" y="162" font-size="14" font-weight="700" fill="#cba6f7">❯</text>
+<rect x="44" y="100" width="720" height="22" fill="#0d1117" style="transform:translateX(700px);animation:tape1 0.91s steps(14) 2.89s both"/><text x="46" y="138" font-size="13.5" class="sortie" style="animation-delay:4.05s"><tspan fill="#cdd6f4">Fondateur d'Auron Studio  </tspan><tspan fill="#ff2a3c">auronstudio.ca</tspan></text><text x="26" y="162" font-size="14" font-weight="700" fill="#ff2a3c">❯</text>
 <text x="46" y="162" font-size="14" fill="#cdd6f4">echo $STACK</text>
-<rect x="44" y="146" width="720" height="22" fill="#0d1117" style="transform:translateX(700px);animation:tape2 0.72s steps(11) 3.30s both"/><text x="46" y="184" font-size="13.5" class="sortie" style="animation-delay:4.27s"><tspan fill="#fab387">TypeScript</tspan><tspan fill="#6c7086"> · </tspan><tspan fill="#f38ba8">Rust + Tauri</tspan><tspan fill="#6c7086"> · </tspan><tspan fill="#f9e2af">Python</tspan><tspan fill="#6c7086"> · </tspan><tspan fill="#74c7ec">Luau</tspan><tspan fill="#6c7086"> · </tspan><tspan fill="#a6e3a1">GDScript</tspan></text><text x="26" y="208" font-size="14" font-weight="700" fill="#cba6f7">❯</text>
+<rect x="44" y="146" width="720" height="22" fill="#0d1117" style="transform:translateX(700px);animation:tape2 0.72s steps(11) 4.50s both"/><text x="46" y="184" font-size="13.5" class="sortie" style="animation-delay:5.47s"><tspan fill="#fab387">TypeScript</tspan><tspan fill="#6c7086"> · </tspan><tspan fill="#f38ba8">Rust + Tauri</tspan><tspan fill="#6c7086"> · </tspan><tspan fill="#f9e2af">Python</tspan><tspan fill="#6c7086"> · </tspan><tspan fill="#74c7ec">Luau</tspan><tspan fill="#6c7086"> · </tspan><tspan fill="#a6e3a1">GDScript</tspan></text><text x="26" y="208" font-size="14" font-weight="700" fill="#ff2a3c">❯</text>
 <text x="46" y="208" font-size="14" fill="#cdd6f4">ls ~/projets</text>
-<rect x="44" y="192" width="720" height="22" fill="#0d1117" style="transform:translateX(700px);animation:tape3 0.78s steps(12) 4.72s both"/><text x="46" y="230" font-size="13.5" class="sortie" style="animation-delay:5.75s"><tspan fill="#89b4fa">archipel/</tspan><tspan fill="#cdd6f4">    </tspan><tspan fill="#89b4fa">just-tennis/</tspan></text><text x="26" y="254" font-size="14" font-weight="700" fill="#cba6f7" class="sortie" style="animation-delay:6.20s">❯</text>
-<rect x="46" y="241" width="9" height="17" fill="#cdd6f4" class="curseur" style="animation-delay:6.20s"/>
+<rect x="44" y="192" width="720" height="22" fill="#0d1117" style="transform:translateX(700px);animation:tape3 0.78s steps(12) 5.92s both"/><text x="46" y="230" font-size="13.5" class="sortie" style="animation-delay:6.95s"><tspan fill="#ff2a3c">archipel/</tspan><tspan fill="#cdd6f4">    </tspan><tspan fill="#ff2a3c">just-tennis/</tspan></text><text x="26" y="254" font-size="14" font-weight="700" fill="#ff2a3c" class="sortie" style="animation-delay:7.40s">❯</text>
+<rect x="46" y="241" width="9" height="17" fill="#cdd6f4" class="curseur" style="animation-delay:7.40s"/>
 <style>.sortie{animation:apparait .01s both}@keyframes apparait{from{opacity:0}}.curseur{animation:clignote 1.05s steps(1) infinite both}@keyframes clignote{0%{opacity:1}50%{opacity:0}}</style>
 </svg>

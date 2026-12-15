@@ -10,15 +10,17 @@ const [login = 'Ushxo', out = 'assets'] = process.argv.slice(2);
 mkdirSync(out, { recursive: true });
 const EXCLUS = new Set((process.env.LANGUES_EXCLUES ?? 'HTML,CSS,PLpgSQL,Shell,PowerShell,Batchfile,GDShader').split(',').map((s) => s.trim()).filter(Boolean));
 
-// ---------- Jetons : un seul accent violet en 5 niveaux ----------
+// ---------- Jetons : un seul accent rouge néon en 5 niveaux ----------
 const THEMES = {
-  sombre: { bg: '#0d1117', bord: '#30363d', texte: '#e6edf3', doux: '#8b949e', niv: ['#1c2128', '#3b2a5c', '#6a4aa8', '#9d7be0', '#cba6f7'] },
-  clair: { bg: '#ffffff', bord: '#d0d7de', texte: '#1f2328', doux: '#59636e', niv: ['#ebedf0', '#e3d6fa', '#c3a4f4', '#a070ee', '#8839ef'] },
+  sombre: { bg: '#0d1117', bord: '#30363d', texte: '#e6edf3', doux: '#8b949e', accent: '#ff2a3c', niv: ['#161b22', '#3d0c11', '#7a151e', '#b81d2a', '#ff2a3c'] },
+  // Clair : sur blanc, l'intensité monte en foncé (les rouges sombres du mode sombre y inverseraient la lecture).
+  clair: { bg: '#ffffff', bord: '#d0d7de', texte: '#1f2328', doux: '#59636e', accent: '#b81d2a', niv: ['#f3e2e4', '#f8b9bf', '#ee7580', '#d93343', '#b81d2a'] },
 };
 const MONO = "ui-monospace,SFMono-Regular,Menlo,Consolas,monospace";
 const W = 860;
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const sec = (n) => `${n.toFixed(3).replace(/0+$/, '').replace(/\.$/, '')}s`;
+let DECAL = 0; // décalage de départ de la section en cours (s)
+const sec = (n) => `${(n + DECAL).toFixed(3).replace(/0+$/, '').replace(/\.$/, '')}s`;
 
 // ---------- Données réelles ----------
 function gql(query, vars = {}) {
@@ -32,7 +34,7 @@ function gql(query, vars = {}) {
 function charger() {
   const U = login;
   const cal = gql(
-    `query($l:String!){ user(login:$l){ createdAt pullRequests{totalCount} issues{totalCount}
+    `query($l:String!){ user(login:$l){ createdAt pullRequests{totalCount}
       contributionsCollection{ restrictedContributionsCount contributionCalendar{ totalContributions weeks{ contributionDays{ date contributionCount contributionLevel } } } } } }`,
     { l: U },
   ).user;
@@ -53,17 +55,17 @@ function charger() {
     commits += d.user.contributionsCollection.totalCommitContributions;
   }
 
-  // Dépôts publics non forkés : étoiles, forks, langages (en octets).
-  let etoiles = 0, forks = 0, curseur = null;
+  // Nombre de dépôts du compte (public + privé selon le jeton) et langages des dépôts publics non forkés (octets).
+  const repos = gql(`query($l:String!){ user(login:$l){ repositories(ownerAffiliations:OWNER){ totalCount } } }`, { l: U }).user.repositories.totalCount;
+  let curseur = null;
   const langues = {};
   for (;;) {
     const d = gql(
       `query($l:String!,$a:String){ user(login:$l){ repositories(ownerAffiliations:OWNER,privacy:PUBLIC,isFork:false,first:100,after:$a){ pageInfo{hasNextPage endCursor}
-        nodes{ stargazerCount forkCount languages(first:20,orderBy:{field:SIZE,direction:DESC}){ edges{ size node{ name } } } } } } }`,
+        nodes{ languages(first:20,orderBy:{field:SIZE,direction:DESC}){ edges{ size node{ name } } } } } } }`,
       curseur ? { l: U, a: curseur } : { l: U },
     ).user.repositories;
     for (const r of d.nodes) {
-      etoiles += r.stargazerCount; forks += r.forkCount;
       for (const e of r.languages.edges) if (!EXCLUS.has(e.node.name)) langues[e.node.name] = (langues[e.node.name] ?? 0) + e.size;
     }
     if (!d.pageInfo.hasNextPage) break;
@@ -71,7 +73,7 @@ function charger() {
   }
   return {
     total, semaines, commits, debut,
-    prs: cal.pullRequests.totalCount, issues: cal.issues.totalCount, etoiles, forks, langues,
+    prs: cal.pullRequests.totalCount, repos, langues,
     prives: cal.contributionsCollection.restrictedContributionsCount,
   };
 }
@@ -101,7 +103,7 @@ ${corps}
 
 // Titre façon commande : « stats  gh api … ».
 const titreCmd = (T, nom, cmd, y = 34) =>
-  `<text x="28" y="${y}" font-size="13" font-weight="700" fill="${T.niv[4]}">${esc(nom)}</text><text x="${28 + nom.length * 7.9 + 14}" y="${y}" font-size="13" fill="${T.doux}">${esc(cmd)}</text>`;
+  `<text x="28" y="${y}" font-size="13" font-weight="700" fill="${T.accent}">${esc(nom)}</text><text x="${28 + nom.length * 7.9 + 14}" y="${y}" font-size="13" fill="${T.doux}">${esc(cmd)}</text>`;
 
 // ---------- 1. Hero : SAMI en lettres 5x7 de carrés ----------
 const LETTRES = {
@@ -182,7 +184,7 @@ function streak(T, D) {
     [String(plus), `plus longue série (jours)`],
     [String(serie), 'série actuelle (jours)'],
   ];
-  const resume = stats.map(([v, l], i) => `<text class="t" x="${xr}" y="${y0 + 14 + i * 40}" font-size="22" font-weight="700" fill="${T.niv[4]}" style="animation-delay:${sec(1.2 + i * 0.2)}">${esc(v)}</text><text class="t" x="${xr}" y="${y0 + 29 + i * 40}" font-size="11" fill="${T.doux}" style="animation-delay:${sec(1.2 + i * 0.2)}">${esc(l)}</text>`).join('');
+  const resume = stats.map(([v, l], i) => `<text class="t" x="${xr}" y="${y0 + 14 + i * 40}" font-size="22" font-weight="700" fill="${T.accent}" style="animation-delay:${sec(1.2 + i * 0.2)}">${esc(v)}</text><text class="t" x="${xr}" y="${y0 + 29 + i * 40}" font-size="11" fill="${T.doux}" style="animation-delay:${sec(1.2 + i * 0.2)}">${esc(l)}</text>`).join('');
   const lx = x0 + 53 * pas - 5 * (s + 4) - 62;
   const legende = `<text x="${lx}" y="${y0 + 7 * pas + 16}" font-size="10" fill="${T.doux}">moins</text>${T.niv.map((c, i) => carre(lx + 38 + i * (s + 4), y0 + 7 * pas + 8, s, c)).join('')}<text x="${lx + 38 + 5 * (s + 4) + 2}" y="${y0 + 7 * pas + 16}" font-size="10" fill="${T.doux}">plus</text>`;
   return svg(T, H, `Activité GitHub sur 12 mois : ${D.total} contributions, plus longue série ${plus} jours, série actuelle ${serie} jours`,
@@ -200,11 +202,14 @@ function repartir(parts, total) { // plus forts restes, somme exacte
   return res;
 }
 function stats(T, D) {
-  const s = 12, pas = 15, H = 244, base = 192, ecart = 78;
+  const s = 12, pas = 15, H = 244, base = 192, ecart = 90;
   const tri = Object.entries(D.langues).sort((a, b) => b[1] - a[1]);
   const avecWaffle = tri.length >= 2; // un seul langage ne fait pas un waffle : on le retire
   const x0 = avecWaffle ? 52 : Math.round((W - (4 * ecart + 2 * pas)) / 2);
-  const donnees = [['commits', D.commits], ['PR', D.prs], ['issues', D.issues], ['étoiles', D.etoiles], ['forks', D.forks]];
+  const jours = D.semaines.flat().filter((j) => j.date <= new Date().toISOString().slice(0, 10));
+  const joursActifs = jours.filter((j) => j.n > 0).length;
+  const { plus } = calculerSeries(D.semaines);
+  const donnees = [['commits', D.commits], ['PR', D.prs], ['repos', D.repos], ['jours actifs', joursActifs], ['série max', plus]];
   let barres = '';
   donnees.forEach(([nom, v], i) => {
     const cx = x0 + i * ecart, h = hauteur(v);
@@ -239,9 +244,9 @@ function stats(T, D) {
       return `${carre(lx, wy + 4 + idx * 24, 10, T.niv[niveauDe(idx)])}<text x="${lx + 18}" y="${wy + 13 + idx * 24}" font-size="12" fill="${T.texte}">${esc(nm)}</text><text x="${lx + 128}" y="${wy + 13 + idx * 24}" font-size="12" fill="${T.doux}" text-anchor="end">${pct} %</text>`;
     }).join('');
   }
-  const note = `<text x="28" y="${H - 14}" font-size="10" fill="${T.doux}">échelle logarithmique · compteurs de l'API GitHub, dépôts publics non forkés · depuis ${D.debut}</text>`;
+  const note = `<text x="28" y="${H - 14}" font-size="10" fill="${T.doux}">échelle logarithmique · API GitHub · commits et PR depuis ${D.debut} · jours actifs et série sur 12 mois</text>`;
   const sousTitre = waffle ? `<text x="520" y="52" font-size="11" fill="${T.doux}">langages · dépôts publics</text>` : '';
-  return svg(T, H, `Statistiques GitHub : ${D.commits} commits, ${D.prs} pull requests, ${D.issues} issues, ${D.etoiles} étoiles, ${D.forks} forks`,
+  return svg(T, H, `Statistiques GitHub : ${D.commits} commits, ${D.prs} pull requests, ${D.repos} dépôts, ${joursActifs} jours actifs sur 12 mois, plus longue série ${plus} jours`,
     `${titreCmd(T, 'stats', `gh api users/${login}`)}\n${barres}\n${sousTitre}${waffle}${legende}\n${note}`);
 }
 
@@ -253,7 +258,7 @@ function pied(T, D) {
   const fin = 0.5 + n * 0.03 + 0.4;
   const total = String(D.total);
   return svg(T, H, 'git push origin main : merci de ta visite',
-    `<text x="28" y="36" font-size="14" font-weight="700" fill="${T.niv[4]}">$</text><text x="46" y="36" font-size="14" fill="${T.texte}">git push origin main</text>
+    `<text x="28" y="36" font-size="14" font-weight="700" fill="${T.accent}">$</text><text x="46" y="36" font-size="14" fill="${T.texte}">git push origin main</text>
 ${cases}
 <text class="t" x="28" y="${y + 40}" font-size="12" fill="${T.doux}" style="animation-delay:${sec(fin)}">Writing objects: 100% (${total}/${total}), done. merci de ta visite</text>`);
 }
@@ -261,10 +266,11 @@ ${cases}
 // ---------- Écriture ----------
 const D = charger();
 for (const [nom, T] of Object.entries(THEMES)) {
-  writeFileSync(join(out, `hero-${nom}.svg`), hero(T));
-  writeFileSync(join(out, `streak-${nom}.svg`), streak(T, D));
-  writeFileSync(join(out, `stats-${nom}.svg`), stats(T, D));
-  writeFileSync(join(out, `pied-${nom}.svg`), pied(T, D));
+  // Départs échelonnés : hero 0 s, terminal 1,2 s (statiques.mjs), streak 2,6 s, stats 4,2 s, pied 5,6 s.
+  DECAL = 0; writeFileSync(join(out, `hero-${nom}.svg`), hero(T));
+  DECAL = 2.6; writeFileSync(join(out, `streak-${nom}.svg`), streak(T, D));
+  DECAL = 4.2; writeFileSync(join(out, `stats-${nom}.svg`), stats(T, D));
+  DECAL = 5.6; writeFileSync(join(out, `pied-${nom}.svg`), pied(T, D));
 }
 const { plus, serie } = calculerSeries(D.semaines);
-console.log(JSON.stringify({ total: D.total, plusLongue: plus, serieActuelle: serie, commits: D.commits, prs: D.prs, issues: D.issues, etoiles: D.etoiles, forks: D.forks, langues: D.langues, prives: D.prives }));
+console.log(JSON.stringify({ total: D.total, plusLongue: plus, serieActuelle: serie, commits: D.commits, prs: D.prs, repos: D.repos, langues: D.langues, prives: D.prives }));

@@ -39,8 +39,8 @@ Dépôt public : [Ushxo/archipel-releases](https://github.com/Ushxo/archipel-rel
 
 ### ❯ stats
 
-<img src="assets/stats-sombre.svg#gh-dark-mode-only" width="100%" alt="Statistiques GitHub : commits, pull requests, issues, étoiles et forks en barres de carrés" />
-<img src="assets/stats-clair.svg#gh-light-mode-only" width="100%" alt="Statistiques GitHub : commits, pull requests, issues, étoiles et forks en barres de carrés" />
+<img src="assets/stats-sombre.svg#gh-dark-mode-only" width="100%" alt="Statistiques GitHub : commits, pull requests, dépôts, jours actifs et plus longue série en barres de carrés" />
+<img src="assets/stats-clair.svg#gh-light-mode-only" width="100%" alt="Statistiques GitHub : commits, pull requests, dépôts, jours actifs et plus longue série en barres de carrés" />
 
 <img src="assets/pied-sombre.svg#gh-dark-mode-only" width="100%" alt="$ git push origin main : merci de ta visite" />
 <img src="assets/pied-clair.svg#gh-light-mode-only" width="100%" alt="$ git push origin main : merci de ta visite" />

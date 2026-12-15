@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="240" viewBox="0 0 860 240" role="img" aria-label="Activité de Ushxo sur 12 mois">
+<title>Activité de Ushxo sur 12 mois</title>
+<defs>
+  <linearGradient id="bord" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#cba6f7"/><stop offset=".5" stop-color="#313244"/><stop offset="1" stop-color="#89b4fa"/>
+  </linearGradient>
+</defs>
+<style>
+  text{font-family:'JetBrainsMono Nerd Font','JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  .fade{animation:fade .6s ease-out both}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  .respire{animation:respire 4s ease-in-out infinite}
+  @keyframes respire{0%,100%{opacity:.35}50%{opacity:1}}
+</style>
+<rect x=".5" y=".5" width="859" height="239" rx="12" fill="#000000" stroke="#313244"/>
+<rect class="respire" x=".5" y=".5" width="859" height="239" rx="12" fill="none" stroke="url(#bord)" stroke-width="1.2"/>
+<text x="24" y="36" font-size="15" font-weight="700"><tspan fill="#cba6f7">❯</tspan><tspan fill="#89b4fa" dx="8">~/</tspan><tspan fill="#cdd6f4">activité</tspan></text>
+<text x="836" y="36" font-size="12" fill="#a6adc8" text-anchor="end">2 328 contributions sur 12 mois</text>
+<defs>
+  <linearGradient id="ligne" x1="0" x2="1"><stop offset="0" stop-color="#89b4fa"/><stop offset=".5" stop-color="#cba6f7"/><stop offset="1" stop-color="#f5c2e7"/></linearGradient>
+  <linearGradient id="aire" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cba6f7" stop-opacity=".35"/><stop offset="1" stop-color="#cba6f7" stop-opacity="0"/></linearGradient>
+  <filter id="lueur" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<style>
+  .trace{stroke-dasharray:3000;animation:trace 2.4s .2s ease-out both}
+  @keyframes trace{from{stroke-dashoffset:3000}to{stroke-dashoffset:0}}
+  .aire{animation:fade 1.2s 1.4s ease-out both}
+  .pic{animation:fade .5s 2.4s both}
+  .halo{transform-origin:817.0px 78.0px;animation:halo 2s 2.6s ease-out infinite;opacity:0}
+  @keyframes halo{0%{transform:scale(1);opacity:.8}100%{transform:scale(3.2);opacity:0}}
+</style>
+<line x1="50" x2="832" y1="196" y2="196" stroke="#313244" stroke-dasharray="3 5"/>
+<text x="40" y="200" font-size="10" fill="#6c7086" text-anchor="end">0</text>
+<line x1="50" x2="832" y1="137" y2="137" stroke="#313244" stroke-dasharray="3 5"/>
+<text x="40" y="141" font-size="10" fill="#6c7086" text-anchor="end">339</text>
+<line x1="50" x2="832" y1="78" y2="78" stroke="#313244" stroke-dasharray="3 5"/>
+<text x="40" y="82" font-size="10" fill="#6c7086" text-anchor="end">677</text>
+<text x="95.1" y="216" font-size="10" fill="#6c7086">janv</text><text x="155.3" y="216" font-size="10" fill="#6c7086">févr</text><text x="215.4" y="216" font-size="10" fill="#6c7086">mars</text><text x="290.6" y="216" font-size="10" fill="#6c7086">avr</text><text x="350.8" y="216" font-size="10" fill="#6c7086">mai</text><text x="410.9" y="216" font-size="10" fill="#6c7086">juin</text><text x="486.1" y="216" font-size="10" fill="#6c7086">juil</text><text x="546.3" y="216" font-size="10" fill="#6c7086">août</text><text x="606.4" y="216" font-size="10" fill="#6c7086">sept</text><text x="681.6" y="216" font-size="10" fill="#6c7086">oct</text><text x="741.8" y="216" font-size="10" fill="#6c7086">nov</text><text x="801.9" y="216" font-size="10" fill="#6c7086">déc</text>
+<path class="aire" d="M50.0,196.0 C52.5,196.0 60.0,196.0 65.0,196.0 C70.1,196.0 75.1,196.0 80.1,196.0 C85.1,196.0 90.1,196.0 95.1,196.0 C100.1,196.0 105.1,196.0 110.2,196.0 C115.2,196.0 120.2,196.0 125.2,196.0 C130.2,196.0 135.2,196.0 140.2,196.0 C145.2,196.0 150.3,196.0 155.3,196.0 C160.3,196.0 165.3,196.0 170.3,196.0 C175.3,196.0 180.3,196.0 185.3,196.0 C190.4,196.0 195.4,196.0 200.4,196.0 C205.4,196.0 210.4,196.0 215.4,196.0 C220.4,196.0 225.4,196.0 230.5,196.0 C235.5,195.9 240.5,195.4 245.5,195.3 C250.5,195.2 255.5,195.5 260.5,195.5 C265.6,195.5 270.6,195.2 275.6,195.3 C280.6,195.4 285.6,195.7 290.6,195.8 C295.6,195.9 300.6,196.0 305.7,196.0 C310.7,195.8 315.7,194.6 320.7,194.4 C325.7,194.2 330.7,194.5 335.7,194.8 C340.7,195.0 345.8,196.0 350.8,196.0 C355.8,192.0 360.8,173.3 365.8,170.9 C370.8,168.5 375.8,178.6 380.8,181.7 C385.9,184.8 390.9,188.2 395.9,189.7 C400.9,191.2 405.9,189.7 410.9,190.6 C415.9,191.5 420.9,194.6 426.0,195.3 C431.0,196.0 436.0,195.0 441.0,194.8 C446.0,194.5 451.0,193.7 456.0,193.7 C461.1,193.8 466.1,194.8 471.1,195.1 C476.1,195.5 481.1,195.9 486.1,196.0 C491.1,196.0 496.1,196.0 501.2,196.0 C506.2,196.0 511.2,196.0 516.2,196.0 C521.2,196.0 526.2,196.0 531.2,196.0 C536.2,196.0 541.3,196.0 546.3,196.0 C551.3,196.0 556.3,196.0 561.3,196.0 C566.3,196.0 571.3,196.0 576.3,196.0 C581.4,196.0 586.4,196.0 591.4,196.0 C596.4,196.0 601.4,196.0 606.4,196.0 C611.4,196.0 616.4,196.0 621.5,196.0 C626.5,196.0 631.5,196.0 636.5,196.0 C641.5,195.9 646.5,195.7 651.5,195.5 C656.6,195.3 661.6,194.9 666.6,195.0 C671.6,195.0 676.6,195.5 681.6,195.7 C686.6,195.8 691.6,195.9 696.7,196.0 C701.7,196.0 706.7,196.0 711.7,196.0 C716.7,190.8 721.7,179.2 726.7,164.8 C731.7,150.4 736.8,109.8 741.8,109.7 C746.8,109.7 751.8,154.0 756.8,164.5 C761.8,174.9 766.8,175.7 771.8,172.3 C776.9,168.9 781.9,140.1 786.9,144.1 C791.9,148.0 796.9,196.0 801.9,195.8 C806.9,184.8 811.9,78.0 817.0,78.0 C822.0,78.0 829.5,176.3 832.0,196.0 L832,196 L50,196 Z" fill="url(#aire)"/>
+<path class="trace" d="M50.0,196.0 C52.5,196.0 60.0,196.0 65.0,196.0 C70.1,196.0 75.1,196.0 80.1,196.0 C85.1,196.0 90.1,196.0 95.1,196.0 C100.1,196.0 105.1,196.0 110.2,196.0 C115.2,196.0 120.2,196.0 125.2,196.0 C130.2,196.0 135.2,196.0 140.2,196.0 C145.2,196.0 150.3,196.0 155.3,196.0 C160.3,196.0 165.3,196.0 170.3,196.0 C175.3,196.0 180.3,196.0 185.3,196.0 C190.4,196.0 195.4,196.0 200.4,196.0 C205.4,196.0 210.4,196.0 215.4,196.0 C220.4,196.0 225.4,196.0 230.5,196.0 C235.5,195.9 240.5,195.4 245.5,195.3 C250.5,195.2 255.5,195.5 260.5,195.5 C265.6,195.5 270.6,195.2 275.6,195.3 C280.6,195.4 285.6,195.7 290.6,195.8 C295.6,195.9 300.6,196.0 305.7,196.0 C310.7,195.8 315.7,194.6 320.7,194.4 C325.7,194.2 330.7,194.5 335.7,194.8 C340.7,195.0 345.8,196.0 350.8,196.0 C355.8,192.0 360.8,173.3 365.8,170.9 C370.8,168.5 375.8,178.6 380.8,181.7 C385.9,184.8 390.9,188.2 395.9,189.7 C400.9,191.2 405.9,189.7 410.9,190.6 C415.9,191.5 420.9,194.6 426.0,195.3 C431.0,196.0 436.0,195.0 441.0,194.8 C446.0,194.5 451.0,193.7 456.0,193.7 C461.1,193.8 466.1,194.8 471.1,195.1 C476.1,195.5 481.1,195.9 486.1,196.0 C491.1,196.0 496.1,196.0 501.2,196.0 C506.2,196.0 511.2,196.0 516.2,196.0 C521.2,196.0 526.2,196.0 531.2,196.0 C536.2,196.0 541.3,196.0 546.3,196.0 C551.3,196.0 556.3,196.0 561.3,196.0 C566.3,196.0 571.3,196.0 576.3,196.0 C581.4,196.0 586.4,196.0 591.4,196.0 C596.4,196.0 601.4,196.0 606.4,196.0 C611.4,196.0 616.4,196.0 621.5,196.0 C626.5,196.0 631.5,196.0 636.5,196.0 C641.5,195.9 646.5,195.7 651.5,195.5 C656.6,195.3 661.6,194.9 666.6,195.0 C671.6,195.0 676.6,195.5 681.6,195.7 C686.6,195.8 691.6,195.9 696.7,196.0 C701.7,196.0 706.7,196.0 711.7,196.0 C716.7,190.8 721.7,179.2 726.7,164.8 C731.7,150.4 736.8,109.8 741.8,109.7 C746.8,109.7 751.8,154.0 756.8,164.5 C761.8,174.9 766.8,175.7 771.8,172.3 C776.9,168.9 781.9,140.1 786.9,144.1 C791.9,148.0 796.9,196.0 801.9,195.8 C806.9,184.8 811.9,78.0 817.0,78.0 C822.0,78.0 829.5,176.3 832.0,196.0" fill="none" stroke="url(#ligne)" stroke-width="2.5" stroke-linecap="round" filter="url(#lueur)"/>
+<circle class="halo" cx="817.0" cy="78.0" r="5" fill="none" stroke="#f5c2e7"/>
+<g class="pic"><circle cx="817.0" cy="78.0" r="4.5" fill="#f5c2e7"/>
+<text x="805.0" y="82.0" font-size="11" fill="#f5c2e7" text-anchor="end">677 / sem.</text></g>
+</svg>
